@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg class="mark" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <rect x="1" y="6" width="2.5" height="4" rx="1.25" fill="currentColor" opacity="0.45"/>
+          <rect x="6.75" y="2" width="2.5" height="12" rx="1.25" fill="currentColor"/>
+          <rect x="12.5" y="4.5" width="2.5" height="7" rx="1.25" fill="currentColor" opacity="0.7"/>
+        </svg>
+        <span class="wordmark">Undertune</span>
+      </div>
+      <p class="tagline">Tab audio into your call. No screen share.</p>
+    </header>
+
+    <main>
+      <!-- Only one of these sections is visible at a time -->
+      <section id="state-loading" class="state">
+        <p class="empty">Checking your tabs…</p>
+      </section>
+
+      <section id="state-no-meet" class="state hidden">
+        <p class="empty-title">No meeting found</p>
+        <p class="empty">Join a Google Meet call first, then open Undertune again.</p>
+      </section>
+
+      <section id="state-reload" class="state hidden">
+        <p class="empty-title">One more step</p>
+        <p class="empty">
+          Undertune isn't loaded in your Meet tab yet.
+          <strong>Reload the Meet tab</strong>, rejoin, and try again.
+        </p>
+      </section>
+
+      <section id="state-main" class="state hidden">
+        <div id="status-row">
+          <span id="status-dot"></span>
+          <span id="status-text">Not sharing</span>
+          <div id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <div id="now-playing" class="hidden">
+          <p class="micro-label">Now sharing</p>
+          <p id="now-playing-title"></p>
+          <div class="button-row">
+            <button id="mute" class="secondary">Mute</button>
+            <button id="stop" class="danger">Stop</button>
+          </div>
+          <p class="footnote"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>M</kbd> mutes from anywhere</p>
+        </div>
+
+        <div id="picker">
+          <p class="micro-label" id="picker-label">Tabs playing audio</p>
+          <div id="tab-list"></div>
+          <p id="no-audible" class="empty hidden">
+            Nothing is playing right now. Press play on a tab, then reopen
+            Undertune.
+          </p>
+        </div>
+
+        <div class="mixer">
+          <div class="fader">
+            <div class="fader-head">
+              <label for="volume">Music in call</label>
+              <span id="volume-val" class="fader-val">70%</span>
+            </div>
+            <input id="volume" type="range" min="0" max="1.5" step="0.05" value="0.7" />
+          </div>
+          <div class="fader">
+            <div class="fader-head">
+              <label for="mic-volume">Microphone</label>
+              <span id="mic-val" class="fader-val">100%</span>
+            </div>
+            <input id="mic-volume" type="range" min="0" max="1.5" step="0.05" value="1" />
+          </div>
+          <label class="check">
+            <input id="duck" type="checkbox" checked />
+            <span>Lower music while I speak</span>
+          </label>
+        </div>
+
+        <p id="error" class="error hidden"></p>
+      </section>
+    </main>
+
+    <footer>
+      <span class="credit">Chaitanya Pareek</span>
+      <a
+        class="linkedin"
+        href="https://www.linkedin.com/in/chaitanyap03/"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="Chaitanya on LinkedIn"
+      >
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-label="LinkedIn">
+          <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.22.79 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/>
+        </svg>
+      </a>
+    </footer>
+  </body>
+  <script src="popup.js"></script>
+</html>
